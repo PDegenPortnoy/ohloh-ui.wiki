@@ -77,6 +77,15 @@ These are the top 50 most popular licenses on active projects on the Open Hub:
     482 | LGPLv3 + static link exception (ZeroMQ)                     | LGPLv3++             |   110
      10 | Artistic License                                            |                      |   102
 
+# Feature
+The Enhanced License Display Feature will add a new section to the Project Show page for license information. Each license will be displayed, one at a time, in the section. When there is more than one license, the licenses will auto-scroll on a timer. The section will provide left and right arrows to allow the user to change the displayed license. When there is no declared license, the section will not display.
 
+For each license, the section will illustrate which license attributes are permissible, prohibited and required. Undefined license attributes will not be displayed.
 
+## Process
+To display this license information, each of the top 50 licenses will need to have the attributes defined as permissible, prohibited, required or undefined. 
+
+There will need to be mechanism for displaying a message for licenses that have not been described.
+
+There will need to be a mechanism for displaying that there are no attributes defined for a particular category.
 
