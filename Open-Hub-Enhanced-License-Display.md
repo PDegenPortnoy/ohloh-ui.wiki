@@ -25,6 +25,7 @@ Each license generally contains a set of requirements that are allowed, prohibit
 * Include Install Instructions -- If the software is part of a consumer device, you must include installation information to modify and reinstall the software.
 * Give Credit -- Include a notice in each source file
 * Compensate Damages -- If part of commercial product, you must defend and compensate the contributor from lawsuits & damages caused by your commercial offering
+* Rename -- Describes the ability or requirement to change the software's name if modified or distributed
 
 These are the top 50 most popular licenses on active projects on the Open Hub:
 
