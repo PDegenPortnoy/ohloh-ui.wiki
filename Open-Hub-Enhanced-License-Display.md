@@ -89,3 +89,23 @@ There will need to be mechanism for displaying a message for licenses that have 
 
 There will need to be a mechanism for displaying that there are no attributes defined for a particular category.
 
+## Design
+Each of the options described above may be "permitted", "forbidden", "required" or "undefined". Each licence will have a set of these options, and there may be others found during this process.
+
+One design option is to extend the licenses table, which currently is defined as:
+
+        Column    |  Type   |                       Modifiers
+     id           | integer | not null default nextval('licenses_id_seq'::regclass)
+     vanity_url   | text    |
+     name         | text    |
+     abbreviation | text    |
+     url          | text    |
+     description  | text    |
+     deleted      | boolean | default false
+     locked       | boolean | default false
+
+Given the current list of options, this would add 15 columns to the table. Since each of these options are attributes of the license, it is reasonable to consider extending the licenses table. An undesirable aspect of this design is that when a new attribute needs to be added to the system, it will require a database schema update.
+
+Another design option is to create a new table of license_permissions which would include a unique FK reference to the licenses table, and the 15 columns.  This creates a clean partition between the license and the set of options, but increases query complexity because the two tables must always be joined in order to extract the set of options.
+
+An alternative approach is to add only three columns to either the licenses tale or create the new license_permissions table with only the unique FK reference and three columns. The columns would be "permitted", "forbidden", "required" and there would be an array of options in each column.  This would allow new options to be created and defined in the future without requiring schema migrations.
