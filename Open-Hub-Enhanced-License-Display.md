@@ -13,7 +13,6 @@ Each license generally contains a set of requirements that are allowed, prohibit
 * Place Warranty -- Describes the ability to place a warranty on the software
 * Sublicensable -- Describes if the license permits sub-licensing
 * Liability -- Describes the warranty and if the software or license owner can be held liable for damages
-* Hold Liable -- Describes if the author may be held liable
 * Distribute Original -- Describes whether the original software, or instructions to the original, must be distributed
 * Disclose Source -- Describes whether the source code must be made available
 * Include Copyright -- Describes whether the original copyright must be included
