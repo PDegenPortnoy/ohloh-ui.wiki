@@ -22,6 +22,7 @@ Each license generally contains a set of requirements that are allowed, prohibit
 * Private Use -- Describes whether the software may be used for private use
 * Use Trademarks -- Describes the allowance of using contributor names, trademarks or logos
 * Include Notice -- Describes whether a notice must be included in documentation and what that notice must contain
+* Use Patent Claims -- Describes the rights to use patent claims of contributors to the code
 
 These are the top 50 most popular licenses on active projects on the Open Hub:
 
