@@ -108,14 +108,29 @@ One design option is to extend the licenses table, which currently is defined as
      deleted      | boolean | default false
      locked       | boolean | default false
 
+### One Column per License Permission
+
 Given the current list of options, this would add 19 columns to the table. Since each of these options are attributes of the license, it is reasonable to consider extending the licenses table. An undesirable aspect of this design is that when a new attribute needs to be added to the system, it will require a database schema update.
 
 Another design option is to create a new table of license_permissions which would include a unique FK reference to the licenses table, and the 19 columns.  This creates a clean partition between the license and the set of options, but increases query complexity because the two tables must always be joined in order to extract the set of options.
 
+### Three Columns: License Permission by Permissibility
+
 An alternative approach is to add only three columns to either the licenses tale or create the new license_permissions table with only the unique FK reference and three columns. The columns would be "permitted", "forbidden", "required" and there would be an array of options in each column.  This would allow new options to be created and defined in the future without requiring schema migrations.
+
+### Representing a License Permission
 
 Another facet is the representation of the license permissions. Each could be a class, e.g. `CommercialUse`, that derives from a base `LicensePermission` model. This would provide an extensible model set of a single base and (currently) 19 derived classes. At this point, it is appropriate to ask whether the object model might have additional derivations.  While the `CommercialUse` model may not have opportunities for subclassing, the entire Creative Commons license set may offer opportunities to subclass -- `Attribution` may have subclasses `AttributionShareAlike` and `AttributionNoDerivatives`. But the challenge with this, as with so many matrix type relationships, is to derive a justifiable and consistent object hierarchy. Which should be the parent class to "Attribution Non-Commercial Share Alike": "Attribution Non-Commercial" or "Attribution Share Alike"?
 
 To avoid this scenario in which there are no clear and consistent answers, it may be best to consider a single `LicensePermission` model with the attributes necessary to display it, such as its display name, hover text, and icon. Each type of permission would be an instance of the `LicensePermission` model. This makes is much easier to add and modify new license permissions -- it would be a database operation instead of a code update.
 
 To record the permission set for a license, we can now return to the three column model -- `permitted`, `forbidden`, `required`.  If these were to be added to the existing licenses table, then the name would need to have more detail; such as `permitted_license_permissions`, etc.  Since that is likely to be unwieldy, creating a new `licenses_license_permissions table makes sense, and now, since there is a join table, the three column model can be dropped for a simple state field.
+
+While this creates the requirement that the licenses permissions list must always be accessed through join tables, this is a very light-weight join and the complexity can be masked through the use of scopes.
+
+### Design Recommendation:
+* Add a new model `LicensePermission` and table `license_permissions` with the attributes
+** Name
+** Description (used for display or hover text)
+** Icon
+* Add a new join table `licenses_license_permissions` with a FK to the `licenses` table and a FK to the `license_permissions` table and a state `permission_type`, which will be an enumeration of "permitted", "forbidden", or "required"
